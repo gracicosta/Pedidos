@@ -1,0 +1,27 @@
+public enum StatusPedido {
+
+    PAGAMENTO_PENDENTE(0),
+    PROCESSANDO(1),
+    ENVIADO(2),
+    ENTREGUE(3);
+
+    private int codigo;
+
+    private StatusPedido(int codigo) {
+        this.codigo = codigo;
+    }
+
+    public int getCodigo() {
+        return codigo;
+    }
+
+    public static StatusPedido valueOf(int codigo) {
+        for (StatusPedido valor : StatusPedido.values()) {
+            if (valor.getCodigo() == codigo) {
+                return valor;
+            }
+        }
+
+        throw new IllegalArgumentException("Código de StatusPedido Inválido");
+    }
+}
